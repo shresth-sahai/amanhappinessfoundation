@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aman Happiness Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9933a;
+      --gold-light: #e8c07a;
+      --cream: #fdf8f0;
+      --deep: #1a1208;
+      --warm: #3d2b10;
+      --text: #4a3820;
+      --accent: #e87f3a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(253,248,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,147,58,0.2);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--warm);
+      letter-spacing: 0.02em;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text);
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      text-align: center;
+      padding: 8rem 5vw 5rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,147,58,0.12) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9933a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        var(--cream);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1.2rem;
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--deep);
+      animation: fadeDown 0.8s 0.15s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic; color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 560px; margin: 2rem auto;
+      font-size: 1.05rem; line-height: 1.8; color: var(--text);
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeDown 0.8s 0.45s ease both;
+    }
+
+    .btn {
+      padding: 0.85rem 2.2rem;
+      border-radius: 4px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--gold); color: #fff; border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--warm); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,147,58,0.35);
+    }
+
+    .btn-outline {
+      background: transparent; color: var(--warm);
+      border: 1.5px solid var(--warm);
+    }
+
+    .btn-outline:hover {
+      background: var(--warm); color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 5vw; }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; color: var(--deep); line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--deep);
+      color: var(--cream);
+      display: block;
+    }
+
+    .about > div { max-width: 800px; margin: 0 auto; }
+
+    .about .section-title { color: var(--cream); }
+
+    .about p { line-height: 1.9; opacity: 0.85; margin-bottom: 1rem; }
+
+    .about-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .stat-card {
+      background: rgba(201,147,58,0.15);
+      border: 1px solid rgba(201,147,58,0.3);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-card:nth-child(2) { margin-top: 2rem; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 600; color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem; letter-spacing: 0.06em;
+      text-transform: uppercase; opacity: 0.7; margin-top: 0.5rem;
+    }
+
+    /* ── PROGRAMS ── */
+    .programs { text-align: center; }
+
+    .programs .section-title { max-width: 500px; margin: 0 auto 3.5rem; }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .program-card {
+      background: #fff;
+      border: 1px solid rgba(201,147,58,0.2);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(201,147,58,0.15);
+    }
+
+    .program-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+
+    .program-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--deep); margin-bottom: 0.75rem;
+    }
+
+    .program-card p { font-size: 0.9rem; line-height: 1.7; color: var(--text); }
+
+    /* ── ENQUIRY FORM ── */
+    .enquiry {
+      background: linear-gradient(135deg, var(--warm) 0%, var(--deep) 100%);
+      color: var(--cream);
+    }
+
+    .enquiry-inner {
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+
+    .enquiry .section-title { color: var(--cream); margin-bottom: 0.5rem; }
+    .enquiry .section-label { color: var(--gold-light); }
+
+    .enquiry > .enquiry-inner > p {
+      opacity: 0.75; margin-bottom: 3rem; line-height: 1.8;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      text-align: left;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--gold-light);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.3s, background 0.3s;
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .form-group select option { background: var(--deep); color: var(--cream); }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: #fff; border: none;
+      padding: 1rem 3rem;
+      border-radius: 6px;
+      font-size: 1rem; font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(201,147,58,0.5);
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1rem 1.5rem;
+      background: rgba(201,147,58,0.2);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    /* ── CONTACT BAR ── */
+    .contact-bar {
+      background: var(--cream);
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: center; align-items: center;
+      padding: 4rem 5vw;
+      border-top: 1px solid rgba(201,147,58,0.2);
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: rgba(201,147,58,0.12);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-info .label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.1rem;
+    }
+
+    .contact-info .value {
+      font-size: 0.9rem; color: var(--deep); font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── EDUCATION SECTION ── */
+    .edu-section {
+      background: var(--cream);
+      padding: 6rem 5vw;
+    }
+
+    .edu-inner { max-width: 1100px; margin: 0 auto; }
+
+    .edu-quote {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--gold); margin-bottom: 3.5rem;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(201,147,58,0.15);
+    }
+
+    .edu-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .edu-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--deep); margin-bottom: 0.7rem;
+    }
+
+    .edu-card p { font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Aman <span>Happiness</span> Foundation</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#enquiry">Enquiry</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">💻 Noida, Uttar Pradesh</div>
+      <h1>Empowering Lives Through<br><em>Digital Skills</em></h1>
+      <p>
+        Aman Happiness Foundation teaches free computer skills to underprivileged communities in Noida — opening doors to better jobs, opportunities, and a brighter future.
+      </p>
+      <div class="hero-btns">
+        <a href="#enquiry" class="btn btn-primary">Get In Touch</a>
+        <a href="#programs" class="btn btn-outline">Our Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Bridging the Digital Divide in Noida</h2>
+      <p>
+        Aman Happiness Foundation is a non-profit NGO based in Noida dedicated to teaching free computer skills to underprivileged children, women, and youth who lack access to digital education.
+      </p>
+      <p>
+        From basic computer literacy to MS Office, internet skills, typing, and more — we equip our students with the tools they need to compete in today's digital world and build a better livelihood.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="section-label">What We Teach</div>
+    <h2 class="section-title">Free Computer Courses for All</h2>
+
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🖥️</div>
+        <h3>Basic Computer Literacy</h3>
+        <p>Learn to operate a computer from scratch — keyboard, mouse, Windows OS, file management, and internet basics for absolute beginners.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📊</div>
+        <h3>MS Office Suite</h3>
+        <p>Hands-on training in MS Word, Excel, and PowerPoint — essential tools for office jobs, data entry, and everyday professional tasks.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🌐</div>
+        <h3>Internet & Digital Literacy</h3>
+        <p>Learn to use email, Google, online banking, government portals, and stay safe online in today's connected world.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">💼</div>
+        <h3>Job Readiness & Typing</h3>
+        <p>Fast-track typing skills, resume writing, and online job application guidance to help students land their first job.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORTANCE OF EDUCATION -->
+  <section class="edu-section">
+    <div class="edu-inner">
+      <div class="section-label" style="text-align:center;">Why It Matters</div>
+      <h2 class="section-title" style="text-align:center; max-width:600px; margin:0 auto 1rem;">Education is the Most Powerful Weapon to Change the World</h2>
+      <p class="edu-quote">"An investment in knowledge pays the best interest." — Benjamin Franklin</p>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-icon">🚪</div>
+          <h3>Opens Doors of Opportunity</h3>
+          <p>Education — especially digital literacy — is the key that unlocks employment, self-employment, and entrepreneurship. For underprivileged communities, a single computer course can transform a life forever. It turns job-seekers into job-creators.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">⚖️</div>
+          <h3>Breaks the Cycle of Poverty</h3>
+          <p>Poverty is not inherited — it is maintained by lack of access to knowledge. When a child or woman from a low-income household learns a digital skill, their earning potential multiplies. Education is the greatest equalizer society has ever known.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">💡</div>
+          <h3>Builds Confidence & Dignity</h3>
+          <p>Knowing how to use a computer, send an email, or apply for a job online gives people confidence and a sense of dignity. It tells them — and the world — that they belong in the digital age, regardless of their economic background.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">🌱</div>
+          <h3>Creates a Ripple Effect</h3>
+          <p>One educated person uplifts an entire family. An educated mother ensures her children attend school. A digitally skilled youth earns better and gives back to his community. Education is not just personal — it is generational transformation.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">🇮🇳</div>
+          <h3>India's Digital Future</h3>
+          <p>India is rapidly moving towards a digital economy. Government services, banking, healthcare, and employment are all going online. Citizens who lack digital skills risk being left behind. Computer education is no longer a luxury — it is a necessity.</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">🤲</div>
+          <h3>Our Responsibility Together</h3>
+          <p>At Aman Happiness Foundation, we believe that if you have knowledge, you have a duty to share it. Every volunteer who teaches, every donor who contributes, and every student who learns is part of building a more just and equal India.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY FORM -->
+  <section class="enquiry" id="enquiry">
+    <div class="enquiry-inner">
+      <div class="section-label">Reach Out</div>
+      <h2 class="section-title">Send an Enquiry</h2>
+      <p>Interested in joining our free computer classes, volunteering, or partnering with us? Fill in the form below and we'll reach out to you on WhatsApp!</p>
+
+      <form id="enquiryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="Your first name" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name *</label>
+            <input type="text" id="lname" placeholder="Your last name" required />
+          </div>
+          <div class="form-group full">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div class="form-group full">
+            <label for="message">Your Message *</label>
+            <textarea id="message" placeholder="Tell us about yourself or how we can help you…" required></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">📲 Send via WhatsApp →</button>
+        </div>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        ✅ WhatsApp opened! Your enquiry has been sent to our team. We'll respond shortly on WhatsApp.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT BAR -->
+  <section class="contact-bar" id="contact">
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info">
+        <div class="label">Address</div>
+        <div class="value">Noida, Uttar Pradesh, India</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-info">
+        <div class="label">Phone</div>
+        <div class="value">+91 99713 32423</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <div class="label">Email</div>
+        <div class="value">info@amanhappiness.org</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div class="contact-info">
+        <div class="label">Working Hours</div>
+        <div class="value">Mon – Sat, 9 AM – 6 PM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>Aman Happiness Foundation</span> · Noida, Uttar Pradesh · All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fname   = document.getElementById('fname').value.trim();
+      const lname   = document.getElementById('lname').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const text =
+        `📩 *New Enquiry – Aman Happiness Foundation*\n\n` +
+        `👤 *Name:* ${fname} ${lname}\n` +
+        `📞 *Phone:* ${phone || 'Not provided'}\n` +
+        `💬 *Message:* ${message}`;
+
+      const waNumber = '919971332423';
+      const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+      window.open(waURL, '_blank');
+
+      this.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
